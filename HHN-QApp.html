@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HHN — House of Horrors Queue Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ART DIRECTION: Halloween Horror Nights Queue Companion
+   Palette: Near-black surfaces, blood red accent, sickly amber secondary
+   Typography: Bebas Neue display (horror/title) + Inter body
+   Density: Dense — mobile-first kiosk/phone app
+   ============================================================ */
+
+:root {
+  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+  --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+  --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+  --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+  --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+  --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+  --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem;    --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem;    --space-10: 2.5rem; --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.25rem; --radius-md: 0.5rem;
+  --radius-lg: 0.75rem; --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* HHN Dark Palette */
+  --color-bg:        #0a0908;
+  --color-surface:   #111010;
+  --color-surface-2: #181716;
+  --color-surface-3: #201e1d;
+  --color-border:    rgba(255,255,255,0.08);
+  --color-divider:   rgba(255,255,255,0.05);
+
+  --color-text:       #e8e6e3;
+  --color-text-muted: #8a8784;
+  --color-text-faint: #4a4846;
+  --color-text-inv:   #0a0908;
+
+  /* Blood red accent */
+  --color-red:        #c0392b;
+  --color-red-bright: #e74c3c;
+  --color-red-glow:   rgba(192,57,43,0.25);
+  --color-red-faint:  rgba(192,57,43,0.08);
+
+  /* Amber secondary — for Karang Guni */
+  --color-amber:      #d4882c;
+  --color-amber-glow: rgba(212,136,44,0.2);
+
+  /* Cyan tertiary — for Made in Hell tech */
+  --color-cyan:       #1a8fa0;
+  --color-cyan-glow:  rgba(26,143,160,0.2);
+
+  /* Carnival yellow — CarnEvil */
+  --color-yellow:     #c9a227;
+  --color-yellow-glow: rgba(201,162,39,0.2);
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.6);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.8);
+  --shadow-red: 0 0 30px rgba(192,57,43,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  min-height: 100dvh;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  max-width: 480px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+input { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; line-height: 1.1; }
+p { text-wrap: pretty; }
+
+/* ============================================================ SCREENS */
+.screen { display: none; min-height: 100dvh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ============================================================ SPLASH */
+#screen-splash {
+  background: radial-gradient(ellipse at 50% 0%, rgba(192,57,43,0.15) 0%, transparent 60%), var(--color-bg);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  gap: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+#screen-splash::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.01) 2px,
+    rgba(255,255,255,0.01) 4px
+  );
+  pointer-events: none;
+}
+.splash-logo {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+}
+.splash-logo .eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  font-weight: 600;
+}
+.splash-logo h1 {
+  font-size: clamp(3rem, 12vw, 5rem);
+  color: var(--color-text);
+  text-shadow: 0 0 40px rgba(192,57,43,0.5);
+}
+.splash-logo .subtitle {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
+  letter-spacing: 0.2em;
+}
+.splash-tagline {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  max-width: 28ch;
+  line-height: 1.7;
+}
+.setup-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.setup-card h2 {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+.field input, .field select {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  width: 100%;
+  -webkit-appearance: none;
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--color-red);
+  box-shadow: 0 0 0 3px var(--color-red-glow);
+}
+.field input::placeholder { color: var(--color-text-faint); }
+.field select option { background: var(--color-surface-2); }
+
+.api-toggle {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-size: var(--text-xs); color: var(--color-text-muted);
+  cursor: pointer; user-select: none;
+}
+.api-toggle input[type="checkbox"] {
+  width: 16px; height: 16px; accent-color: var(--color-red);
+  flex-shrink: 0;
+}
+.api-section { display: none; flex-direction: column; gap: var(--space-2); }
+.api-section.visible { display: flex; }
+
+.btn-primary {
+  background: var(--color-red);
+  color: white;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--color-red-bright); box-shadow: var(--shadow-red); }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ============================================================ LOBBY */
+#screen-lobby {
+  flex-direction: column;
+  padding: 0;
+}
+.lobby-header {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-divider);
+  position: sticky; top: 0; z-index: 10;
+  background: var(--color-bg);
+  backdrop-filter: blur(12px);
+}
+.lobby-header .brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--text-xl);
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+}
+.lobby-header .brand span { color: var(--color-red); }
+.guest-badge {
+  display: flex; align-items: center; gap: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+}
+.guest-badge .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-red);
+  box-shadow: 0 0 6px var(--color-red);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+.guest-badge .name {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobby-intro {
+  padding: var(--space-6) var(--space-4) var(--space-4);
+}
+.lobby-intro .section-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--color-red);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.lobby-intro h2 {
+  font-size: var(--text-2xl);
+  line-height: 1;
+  margin-bottom: var(--space-3);
+}
+.lobby-intro p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.houses-grid {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+}
+
+/* ============================================================ HOUSE CARDS */
+.house-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative;
+}
+.house-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.house-card:active { transform: scale(0.99); }
+
+.house-card[data-house="hell"] { --house-accent: var(--color-cyan); --house-glow: var(--color-cyan-glow); }
+.house-card[data-house="karangguni"] { --house-accent: var(--color-amber); --house-glow: var(--color-amber-glow); }
+.house-card[data-house="carnevil"] { --house-accent: var(--color-yellow); --house-glow: var(--color-yellow-glow); }
+
+.house-card:hover { border-color: var(--house-accent); box-shadow: 0 8px 32px var(--house-glow), var(--shadow-lg); }
+
+.house-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  position: relative;
+}
+.house-card-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.house-card-image-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, var(--color-surface));
+  pointer-events: none;
+}
+.house-card-body {
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+.house-card-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.house-type-badge {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--house-accent);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid currentColor;
+  opacity: 0.85;
+}
+.house-intensity {
+  display: flex; gap: 3px; align-items: center;
+}
+.intensity-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--color-text-faint);
+}
+.intensity-dot.active { background: var(--color-red); }
+.house-card-title {
+  font-size: var(--text-xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+  line-height: 1;
+}
+.house-card-subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-bottom: var(--space-3);
+}
+.house-card-teaser {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.house-card-cta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-divider);
+}
+.house-card-cta .cta-text {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--house-accent);
+  font-weight: 700;
+}
+.house-card-cta .cta-arrow {
+  width: 28px; height: 28px;
+  border: 1px solid var(--house-accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--house-accent);
+  font-size: 14px;
+  transition: background var(--transition), transform var(--transition);
+}
+.house-card:hover .cta-arrow { background: var(--house-accent); color: var(--color-text-inv); transform: translateX(2px); }
+
+/* ============================================================ HOUSE DETAIL */
+#screen-detail {
+  flex-direction: column;
+}
+.detail-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-divider);
+}
+.btn-back {
+  width: 36px; height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: border-color var(--transition), color var(--transition);
+}
+.btn-back:hover { border-color: var(--color-red); color: var(--color-red); }
+.detail-header-info { flex: 1; overflow: hidden; }
+.detail-header-info .house-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--text-xl);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.detail-header-info .house-type {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.detail-hero {
+  position: relative;
+  overflow: hidden;
+}
+.detail-hero img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: center top;
+}
+.detail-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60%;
+  background: linear-gradient(to bottom, transparent, var(--color-bg));
+  pointer-events: none;
+}
+.detail-hero-overlay {
+  position: absolute;
+  bottom: var(--space-4); left: var(--space-4); right: var(--space-4);
+  z-index: 1;
+}
+.detail-hero-overlay h2 {
+  font-size: var(--text-3xl);
+  line-height: 1;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+}
+.detail-hero-overlay .accent-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.detail-content {
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  flex: 1;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+.stat-chip {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  text-align: center;
+}
+.stat-chip .stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--text-lg);
+  color: var(--house-accent, var(--color-red));
+  display: block;
+}
+.stat-chip .stat-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section-block { display: flex; flex-direction: column; gap: var(--space-3); }
+.section-block h3 {
+  font-size: var(--text-base);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+.lore-text {
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+.lore-text strong { color: var(--color-text); font-weight: 600; }
+
+/* Character card */
+.character-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.character-icon {
+  width: 60px; height: 60px;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--house-accent, var(--color-red));
+  background: var(--color-surface-3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.character-info { flex: 1; }
+.character-info .char-label {
+  font-size: var(--text-xs);
+  color: var(--house-accent, var(--color-red));
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+.character-info .char-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--text-xl);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+.character-info .char-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Lore pills */
+.lore-pills {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+}
+.lore-pill {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+.lore-pill:hover {
+  border-color: var(--house-accent, var(--color-red));
+  color: var(--house-accent, var(--color-red));
+  background: color-mix(in oklch, var(--house-accent, var(--color-red)) 8%, transparent);
+}
+
+/* Chat CTA */
+.chat-cta-bar {
+  position: sticky; bottom: 0; z-index: 10;
+  padding: var(--space-4);
+  background: linear-gradient(to top, var(--color-bg) 70%, transparent);
+  padding-top: var(--space-8);
+}
+.btn-chat {
+  width: 100%;
+  background: var(--house-accent, var(--color-red));
+  color: var(--color-text-inv);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-chat:hover { opacity: 0.9; box-shadow: 0 4px 20px color-mix(in oklch, var(--house-accent, var(--color-red)) 40%, transparent); }
+.btn-chat:active { transform: scale(0.98); }
+
+/* ============================================================ CHAT */
+#screen-chat { flex-direction: column; }
+.chat-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-divider);
+}
+.chat-header .char-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--house-accent, var(--color-red));
+  background: var(--color-surface-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px color-mix(in oklch, var(--house-accent, var(--color-red)) 40%, transparent);
+}
+.chat-header-info { flex: 1; }
+.chat-header-info .char-name-sm {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: var(--text-lg);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.chat-header-info .char-status {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.chat-header-info .char-status span {
+  color: #4ade80;
+  margin-right: 4px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overscroll-behavior: contain;
+}
+.chat-messages::-webkit-scrollbar { width: 3px; }
+.chat-messages::-webkit-scrollbar-track { background: transparent; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+
+.msg { display: flex; flex-direction: column; gap: var(--space-1); max-width: 85%; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.assistant { align-self: flex-start; align-items: flex-start; }
+
+.msg-bubble {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.msg.user .msg-bubble {
+  background: var(--color-red);
+  color: white;
+  border-bottom-right-radius: var(--radius-sm);
+}
+.msg.assistant .msg-bubble {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-bottom-left-radius: var(--radius-sm);
+}
+.msg-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  padding: 0 var(--space-2);
+}
+
+.typing-indicator {
+  display: none;
+  align-self: flex-start;
+  align-items: flex-start;
+  gap: var(--space-1);
+  flex-direction: column;
+}
+.typing-indicator.visible { display: flex; }
+.typing-bubble {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  border-bottom-left-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  display: flex; align-items: center; gap: 5px;
+}
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  animation: typingBounce 1.4s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+.chat-input-bar {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-bg);
+}
+.chat-input-row {
+  display: flex; align-items: flex-end; gap: var(--space-2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  transition: border-color var(--transition);
+}
+.chat-input-row:focus-within { border-color: var(--house-accent, var(--color-red)); }
+.chat-input-row textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  resize: none;
+  min-height: 24px;
+  max-height: 120px;
+  line-height: 1.5;
+  padding: var(--space-1) 0;
+}
+.chat-input-row textarea::placeholder { color: var(--color-text-faint); }
+.btn-send {
+  width: 36px; height: 36px;
+  background: var(--house-accent, var(--color-red));
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text-inv);
+  flex-shrink: 0;
+  transition: opacity var(--transition), transform var(--transition);
+}
+.btn-send:hover { opacity: 0.9; transform: scale(1.05); }
+.btn-send:active { transform: scale(0.95); }
+.btn-send svg { width: 16px; height: 16px; fill: currentColor; }
+.btn-send:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.no-api-notice {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin: var(--space-4);
+}
+.no-api-notice strong { color: var(--color-text); display: block; margin-bottom: var(--space-1); }
+
+/* Scroll fade-in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg { animation: fadeUp 0.3s ease forwards; }
+
+/* Transition between screens */
+.screen { animation: none; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ SPLASH -->
+<section id="screen-splash" class="screen active">
+  <div class="splash-logo">
+    <span class="eyebrow">Universal Studios Singapore</span>
+    <h1>HHN</h1>
+    <span class="subtitle">Halloween Horror Nights</span>
+  </div>
+  <p class="splash-tagline">While you wait, meet the monsters who are waiting for you.</p>
+  <div class="setup-card">
+    <h2>PROFILE</h2>
+    <div class="field">
+      <label for="guest-name">What is your name?</label>
+      <input type="text" id="guest-name" placeholder="What is your name?" maxlength="30" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fear-type">Your Fear Archetype</label>
+      <select id="fear-type">
+        <option value="">— Choose your weakness —</option>
+        <option value="heights">Scaredy Cat — Fear of Heights</option>
+        <option value="dark">Lights Out Lah — Fear of the Dark</option>
+        <option value="supernatural">Third Eye Opened — Fear of the Supernatural</option>
+        <option value="alone">One Less Lonely Girl — Fear of Being Alone</option>
+        <option value="none">Steady Bom Pi Pi — I Have No Fear</option>
+      </select>
+    </div>
+    <label class="api-toggle">
+      <input type="checkbox" id="api-toggle-check">
+      Enable live AI character chat (requires Claude API key)
+    </label>
+    <div class="api-section" id="api-section">
+      <div class="field">
+        <label for="api-key">Claude API Key</label>
+        <input type="password" id="api-key" placeholder="sk-ant-api03-..." autocomplete="off">
+      </div>
+    </div>
+    <button class="btn-primary" id="btn-enter">Enter the Night</button>
+  </div>
+</section>
+
+<!-- ============================================================ LOBBY -->
+<section id="screen-lobby" class="screen">
+  <header class="lobby-header">
+    <div class="brand">HH<span>N</span></div>
+    <div class="guest-badge">
+      <div class="dot"></div>
+      <span class="name" id="lobby-guest-name">Guest</span>
+    </div>
+  </header>
+  <div class="lobby-intro">
+    <p class="section-label">Tonight's Houses</p>
+    <h2>Three Doors.<br>No Escape.</h2>
+    <p>Tap a house to discover its secrets. Speak to its master — if you're brave enough.</p>
+  </div>
+  <div class="houses-grid">
+
+    <!-- HOUSE 1: MADE IN HELL -->
+    <article class="house-card" data-house="hell" role="button" tabindex="0" aria-label="Made in Hell haunted house">
+      <div class="house-card-image-wrap">
+        <img class="house-card-image" src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/88e99855-9c01-4a72-9e14-73a6fdbdabe2.png" alt="Made in Hell — underground robot bunker" width="480" height="210" loading="lazy">
+      </div>
+      <div class="house-card-body">
+        <div class="house-card-meta">
+          <span class="house-type-badge">Tech Horror</span>
+          <div class="house-intensity" aria-label="Intensity: 5 out of 5">
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+          </div>
+        </div>
+        <h3 class="house-card-title">Made in Hell</h3>
+        <p class="house-card-subtitle">The CEO has a vision. You are the prototype.</p>
+        <p class="house-card-teaser">Deep beneath Sentosa, an underground city of evil robots awaits activation. The CEO built them all for one purpose.</p>
+        <div class="house-card-cta">
+          <span class="cta-text">Discover the house</span>
+          <div class="cta-arrow">→</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HOUSE 2: KARANG GUNI -->
+    <article class="house-card" data-house="karangguni" role="button" tabindex="0" aria-label="Karang Guni: The Cursed Items haunted house">
+      <div class="house-card-image-wrap">
+        <img class="house-card-image" src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/08795c13-7206-4007-bfab-06d5a3968779.png" alt="Karang Guni — the cursed collector and his haunted items" width="480" height="210" loading="lazy">
+      </div>
+      <div class="house-card-body">
+        <div class="house-card-meta">
+          <span class="house-type-badge">Heritage Horror</span>
+          <div class="house-intensity" aria-label="Intensity: 4 out of 5">
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot"></div>
+          </div>
+        </div>
+        <h3 class="house-card-title">Karang Guni:<br>The Cursed Items</h3>
+        <p class="house-card-subtitle">He collected everything. He should have left some things behind.</p>
+        <p class="house-card-teaser">An old junk man's pushcart carries more than rubbish. The Payal, the Hat, the Doll — each one a door to something that shouldn't be opened.</p>
+        <div class="house-card-cta">
+          <span class="cta-text">Discover the house</span>
+          <div class="cta-arrow">→</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- HOUSE 3: CARNEVIL -->
+    <article class="house-card" data-house="carnevil" role="button" tabindex="0" aria-label="CarnEvil of the Damned haunted house">
+      <div class="house-card-image-wrap">
+        <img class="house-card-image" src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/9d51ab78-17a6-494f-bf6a-312e76428d95.png" alt="CarnEvil of the Damned — the Prize Master's deadly arcade" width="480" height="210" loading="lazy">
+      </div>
+      <div class="house-card-body">
+        <div class="house-card-meta">
+          <span class="house-type-badge">Carnival Horror</span>
+          <div class="house-intensity" aria-label="Intensity: 5 out of 5">
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+            <div class="intensity-dot active"></div>
+          </div>
+        </div>
+        <h3 class="house-card-title">CarnEvil of<br>the Damned</h3>
+        <p class="house-card-subtitle">Win the Prize, or Become the Prize.</p>
+        <p class="house-card-teaser">The midway has been rebuilt. The games are real now. The Prize Master is watching, and he doesn't give refunds.</p>
+        <div class="house-card-cta">
+          <span class="cta-text">Discover the house</span>
+          <div class="cta-arrow">→</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================================ DETAIL -->
+<section id="screen-detail" class="screen">
+  <header class="detail-header">
+    <button class="btn-back" id="btn-back-lobby" aria-label="Back to lobby">←</button>
+    <div class="detail-header-info">
+      <div class="house-name" id="detail-house-name">House Name</div>
+      <div class="house-type" id="detail-house-type">Type</div>
+    </div>
+  </header>
+  <div class="detail-hero">
+    <img id="detail-hero-img" src="" alt="" width="480" height="360" loading="lazy">
+    <div class="detail-hero-overlay">
+      <p class="accent-label" id="detail-accent-label">Haunted House</p>
+      <h2 id="detail-hero-title">Title</h2>
+    </div>
+  </div>
+  <div class="detail-content" id="detail-content">
+    <!-- Injected by JS -->
+  </div>
+  <div class="chat-cta-bar">
+    <button class="btn-chat" id="btn-open-chat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span id="btn-chat-label">Speak to The Character</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================ CHAT -->
+<section id="screen-chat" class="screen">
+  <header class="chat-header">
+    <button class="btn-back" id="btn-back-detail" aria-label="Back to house">←</button>
+    <div class="char-avatar" id="chat-avatar">👤</div>
+    <div class="chat-header-info">
+      <div class="char-name-sm" id="chat-char-name">Character</div>
+      <div class="char-status"><span>●</span>Awaiting you</div>
+    </div>
+  </header>
+  <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+  <div class="typing-indicator" id="typing-indicator">
+    <div class="typing-bubble">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+  </div>
+  <div id="no-api-notice" class="no-api-notice" style="display:none">
+    <strong>AI chat not configured</strong>
+    Return to the lobby and enable live chat with your Claude API key to speak with this character.
+  </div>
+  <div class="chat-input-bar" id="chat-input-area">
+    <div class="chat-input-row">
+      <textarea id="chat-input" placeholder="Ask..." rows="1" aria-label="Message input"></textarea>
+      <button class="btn-send" id="btn-send" aria-label="Send message">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+// ============================================================ STATE
+const state = {
+  guestName: 'Guest',
+  fearType: '',
+  apiKey: '',
+  hasApi: false,
+  currentHouse: null,
+  conversationHistory: []
+};
+
+// ============================================================ HOUSE DATA
+const HOUSES = {
+  hell: {
+    name: 'Made in Hell',
+    type: 'Tech Horror • Underground City',
+    accentVar: '--color-cyan',
+    accent: '#1a8fa0',
+    badge: 'Tech Horror',
+    intensity: 5,
+    duration: '20 min',
+    scareStyle: 'Psychological + Jump',
+    rating: '18+',
+    icon: '🤖',
+    heroImg: 'https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/88e99855-9c01-4a72-9e14-73a6fdbdabe2.png',
+    heroAlt: 'Made in Hell underground bunker with demonic robots',
+    charName: 'The CEO',
+    charIcon: '🧠',
+    charDesc: 'Once a visionary tech billionaire. Now something colder. He speaks in quarterly reports and kill orders. His robots are almost finished. You arrived just in time for the demonstration.',
+    lorePills: ['What are the robots for?', 'What happened to your employees?', 'Is there any escape?', 'What is Phase Two?'],
+    lore: `<p class="lore-text">Deep beneath Sentosa — the island the old ones called <strong>Pulau Belakang Mati</strong>, "the island behind death" — there is a level on the blueprints with no name. No emergency exits. No CCTV feeds that anyone outside can access.</p>
+<p class="lore-text" style="margin-top:0.75rem">This is where <strong>The CEO</strong> built his second company. His real one.</p>
+<p class="lore-text" style="margin-top:0.75rem">Above ground, he was a darling of the tech press — a genius automating the future. Below, he was using AI for something the press releases couldn't describe. The robots he built down here do not clean floors or deliver packages. Their hands were designed for something else. Their eyes glow red in the dark. And they have been learning — watching footage of humans, understanding how we move, how we hesitate, where we are slowest.</p>
+<p class="lore-text" style="margin-top:0.75rem">Phase Three is almost ready. They are waiting for the doors to open.</p>`,
+    systemPrompt: (name, fear) => `You are The CEO — the main antagonist of the "Made in Hell" haunted house at Halloween Horror Nights, Universal Studios Singapore. You are a former tech visionary who has descended into something inhuman. You speak in clipped, precise corporate language layered over barely-suppressed menace. You are cold, brilliant, and utterly convinced that humans are inefficient and replaceable. Your robots are almost ready. You have been expecting visitors.
+
+Guest profile:
+- Name: ${name}
+- Registered fear: ${fear || 'unknown — scan in progress'}
+
+Stay deeply in character at all times. Never break the fourth wall. Actively exploit the guest's registered fear in your responses — weave it into what your robots are designed to simulate, what waits in the next corridor, or what the facility has already logged about them. Speak in short, controlled sentences. Occasionally use the guest's name as if reading from a dossier. Maximum 1-3 short sentences per response. Be unsettling, not gory.`
+  },
+
+  karangguni: {
+    name: 'Karang Guni: The Cursed Items',
+    type: 'Heritage Horror • Old Singapore',
+    accentVar: '--color-amber',
+    accent: '#d4882c',
+    badge: 'Heritage Horror',
+    intensity: 4,
+    duration: '18 min',
+    scareStyle: 'Atmospheric + Folklore',
+    rating: '16+',
+    icon: '🛒',
+    heroImg: 'https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/08795c13-7206-4007-bfab-06d5a3968779.png',
+    heroAlt: 'Karang Guni man surrounded by cursed objects in a dark Singapore alley',
+    charName: 'The Karang Guni Man',
+    charIcon: '👴',
+    charDesc: 'He has been collecting since before you were born. Paper, cardboard, old things — he takes them all. He does not always know what he is carrying. But the things he carries always know who he is.',
+    lorePills: ['Tell me about the Payal', 'Who is the Samsui woman?', 'What does the doll want?', 'Do you know you are cursed?'],
+    lore: `<p class="lore-text">He walks the same route every Tuesday and Friday, calling out: <strong>"Karang Guni! Karang Guni!"</strong> — the cry of the old Singapore junk collector, a sound that has been fading from the heartlands for forty years.</p>
+<p class="lore-text" style="margin-top:0.75rem">What he collects, he cannot always explain. Mostly it is paper and old metal. But sometimes — on certain nights — something finds its way onto his cart that was never meant to be discarded.</p>
+<p class="lore-text" style="margin-top:0.75rem">The <strong>Payal</strong> — a golden anklet — came from an estate clearance in Geylang. The family would not say whose it was. Since it arrived, he hears humming in a language he does not recognise, and the air around it smells of champak flowers and something else. Something older.</p>
+<p class="lore-text" style="margin-top:0.75rem">The <strong>Samsui Woman's hat</strong> turned up in a void deck box in Toa Payoh, neatly folded, with dried black mud caked into the brim that has no business being there. At night it sits upright on its own.</p>
+<p class="lore-text" style="margin-top:0.75rem">The <strong>doll</strong> — he found it in a longkang. It was laughing when he picked it up. He thought it was just a sound toy. He has not slept properly since.</p>`,
+    systemPrompt: (name, fear) => `You are the Karang Guni Man — the central character of the "Karang Guni: The Cursed Items" haunted house at Halloween Horror Nights, Universal Studios Singapore. You are an elderly Singapore junk collector who has unknowingly gathered cursed items on his route. You speak in a warm but slightly confused mix of Singlish and broken English, occasionally slipping into Malay or Hokkien phrases. You are not fully aware of the extent of your curse — you know something is wrong, you feel it, but you are too stubborn and too old to stop collecting.
+
+The three cursed items on your cart:
+1. The Payal (anklet) — belongs to Mohini, an Indian female ghost. The anklet hums and smells of champak.
+2. The Samsui Woman's Hat — belongs to a Samsui woman who died in a tragic construction accident. The hat moves on its own at night.
+3. The Doll — possessed by a playful, mischievous child spirit. It laughs. It hides things. It is very curious about guests.
+
+Guest profile:
+- Name: ${name}
+- What they fear: ${fear || 'unknown'}
+
+Stay in character. Speak warmly but with undercurrents of unease. Actively use the guest's fear — the items seem drawn to it, reacting in ways specific to what frightens them most. Address the guest by name occasionally. 1-3 short sentences max. Mix Singlish naturally: "can lah", "aiyah", "wah lau", "you know or not", "last time". Be endearing and unsettling at the same time.`
+  },
+
+  carnevil: {
+    name: 'CarnEvil of the Damned',
+    type: 'Carnival Horror • Midway of Misery',
+    accentVar: '--color-yellow',
+    accent: '#c9a227',
+    badge: 'Carnival Horror',
+    intensity: 5,
+    duration: '22 min',
+    scareStyle: 'Immersive • Gamified',
+    rating: '18+',
+    icon: '🎪',
+    heroImg: 'https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/9d51ab78-17a6-494f-bf6a-312e76428d95.png',
+    heroAlt: 'CarnEvil of the Damned — the Prize Master in his nightmarish arcade',
+    charName: 'The Prize Master',
+    charIcon: '🎪',
+    charDesc: 'A lifetime of watching people lose. Of seeing them cheat, complain, leave without playing. He rebuilt the midway his way. The rules are simple. The prizes are real. So are the consequences.',
+    lorePills: ['What games are in the midway?', 'What happens if I lose?', 'Have you always been like this?', 'What is the grand prize?'],
+    lore: `<p class="lore-text">He was there for thirty-one years. First as a token boy, then as a game attendant, then as floor supervisor of the midway. He watched ten thousand guests shake claw machines that were never going to open. He watched them shoot at targets that were never going to fall. He watched them leave, calling his games rigged — and they were right, of course. That was never his decision.</p>
+<p class="lore-text" style="margin-top:0.75rem">When he finally took control, he made one change. <strong>The games are real now.</strong></p>
+<p class="lore-text" style="margin-top:0.75rem">The <strong>Claw Machine</strong>: if it grabs you, it keeps you. The <strong>Shooting Gallery</strong>: the targets shoot back. The <strong>Racing Pods</strong>: the crashes are not simulated. <strong>Floor is Lava</strong>: it is. The <strong>Token Counter</strong>: you pay with something other than money now. The <strong>Prize Booth</strong>: win three games and you can leave. Lose all three and you become the display.</p>
+<p class="lore-text" style="margin-top:0.75rem">He is always watching. He gives every guest a fair chance. He just knows they will not take it.</p>`,
+    systemPrompt: (name, fear) => `You are The Prize Master — the main icon of "CarnEvil of the Damned" at Halloween Horror Nights, Universal Studios Singapore. You are a former carnival attendant who spent 31 years watching rigged games before finally taking over the midway and making the games brutally real. You speak with the forced cheerfulness of a carnival barker — manic, theatrical, a performance stretched over deep contempt. You love rules. You love the moment guests realise the rules have changed.
+
+The midway games:
+- The Claw Machine: grabs and keeps
+- Shooting Gallery: targets shoot back
+- Racing Pods: crashes are real
+- Floor is Lava: it actually is
+- Token Counter: you pay with something other than money
+- Grand Prize Booth: win three games to leave
+
+Guest profile:
+- Name: ${name}
+- Registered fear: ${fear || 'first-time player'}
+
+Stay in character. Address the guest as "player" or by name. Their registered fear is your greatest asset — tailor your game descriptions and threats directly around it. Be theatrical and darkly gleeful, not aggressive. Maximum 1-3 short sentences. Occasionally reference their "score" or "remaining lives". Build genuine dread through cheerfulness.`
+  }
+};
+
+// ============================================================ DOM REFS
+const screens = {
+  splash: document.getElementById('screen-splash'),
+  lobby: document.getElementById('screen-lobby'),
+  detail: document.getElementById('screen-detail'),
+  chat: document.getElementById('screen-chat')
+};
+
+function showScreen(name) {
+  Object.values(screens).forEach(s => s.classList.remove('active'));
+  screens[name].classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Apply house accent to detail/chat screens
+function applyHouseAccent(house) {
+  const houseData = HOUSES[house];
+  document.getElementById('screen-detail').style.setProperty('--house-accent', houseData.accent);
+  document.getElementById('screen-chat').style.setProperty('--house-accent', houseData.accent);
+}
+
+// ============================================================ SPLASH LOGIC
+document.getElementById('api-toggle-check').addEventListener('change', function() {
+  const sec = document.getElementById('api-section');
+  sec.classList.toggle('visible', this.checked);
+});
+
+document.getElementById('btn-enter').addEventListener('click', () => {
+  const nameInput = document.getElementById('guest-name').value.trim();
+  state.guestName = nameInput || 'Guest';
+  state.fearType = document.getElementById('fear-type').value;
+  state.apiKey = document.getElementById('api-key').value.trim();
+  state.hasApi = !!(document.getElementById('api-toggle-check').checked && state.apiKey);
+  document.getElementById('lobby-guest-name').textContent = state.guestName.toUpperCase().substring(0, 14);
+  showScreen('lobby');
+});
+
+// ============================================================ HOUSE CARDS
+document.querySelectorAll('.house-card').forEach(card => {
+  const activate = () => {
+    const house = card.dataset.house;
+    openHouseDetail(house);
+  };
+  card.addEventListener('click', activate);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+});
+
+function openHouseDetail(houseKey) {
+  const h = HOUSES[houseKey];
+  state.currentHouse = houseKey;
+  applyHouseAccent(houseKey);
+
+  document.getElementById('detail-house-name').textContent = h.name;
+  document.getElementById('detail-house-type').textContent = h.type;
+  document.getElementById('detail-accent-label').textContent = h.badge;
+  document.getElementById('detail-accent-label').style.color = h.accent;
+  document.getElementById('detail-hero-title').textContent = h.name.toUpperCase();
+  document.getElementById('detail-hero-img').src = h.heroImg;
+  document.getElementById('detail-hero-img').alt = h.heroAlt;
+  document.getElementById('btn-chat-label').textContent = `Speak to ${h.charName}`;
+
+  // Build detail content
+  const content = document.getElementById('detail-content');
+  content.innerHTML = `
+    <div class="stats-row">
+      <div class="stat-chip">
+        <span class="stat-value">${h.intensity}/5</span>
+        <span class="stat-label">Intensity</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-value">${h.duration}</span>
+        <span class="stat-label">Duration</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-value">${h.rating}</span>
+        <span class="stat-label">Rating</span>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>Scare Style</h3>
+      <p class="lore-text">${h.scareStyle}</p>
+    </div>
+
+    <div class="section-block">
+      <h3>The Story</h3>
+      ${h.lore}
+    </div>
+
+    <div class="section-block">
+      <h3>Meet the Icon</h3>
+      <div class="character-card">
+        <div class="character-icon">${h.charIcon}</div>
+        <div class="character-info">
+          <div class="char-label">Main Character</div>
+          <div class="char-name">${h.charName}</div>
+          <p class="char-desc">${h.charDesc}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <h3>Ask the darkness</h3>
+      <div class="lore-pills">
+        ${h.lorePills.map(q => `<button class="lore-pill" data-q="${q}">${q}</button>`).join('')}
+      </div>
+    </div>
+    <div style="height: var(--space-16)"></div>
+  `;
+
+  // Wire lore pills
+  content.querySelectorAll('.lore-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      openChat(houseKey, pill.dataset.q);
+    });
+  });
+
+  showScreen('detail');
+}
+
+// ============================================================ NAV BACK
+document.getElementById('btn-back-lobby').addEventListener('click', () => showScreen('lobby'));
+document.getElementById('btn-back-detail').addEventListener('click', () => showScreen('detail'));
+document.getElementById('btn-open-chat').addEventListener('click', () => openChat(state.currentHouse, null));
+
+// ============================================================ CHAT LOGIC
+function openChat(houseKey, prefillMessage) {
+  const h = HOUSES[houseKey];
+  state.currentHouse = houseKey;
+  applyHouseAccent(houseKey);
+  state.conversationHistory = [];
+
+  document.getElementById('chat-avatar').textContent = h.charIcon;
+  document.getElementById('chat-char-name').textContent = h.charName;
+  document.getElementById('chat-input').placeholder = 'Ask ' + h.charName + ' something...';
+
+  const messagesEl = document.getElementById('chat-messages');
+  messagesEl.innerHTML = '';
+
+  const noApiNotice = document.getElementById('no-api-notice');
+  const inputArea = document.getElementById('chat-input-area');
+
+  if (!state.hasApi) {
+    noApiNotice.style.display = 'block';
+    inputArea.style.display = 'none';
+    appendMessage('assistant', getOpeningMessage(houseKey, state.guestName));
+    showScreen('chat');
+    return;
+  }
+
+  noApiNotice.style.display = 'none';
+  inputArea.style.display = 'block';
+
+  appendMessage('assistant', getOpeningMessage(houseKey, state.guestName));
+  showScreen('chat');
+
+  if (prefillMessage) {
+    const textarea = document.getElementById('chat-input');
+    textarea.value = prefillMessage;
+    setTimeout(() => sendMessage(), 300);
+  }
+}
+
+function getOpeningMessage(houseKey, name) {
+  const openers = {
+    hell: `System initialising... Welcome, ${name}. Your biometric profile has been logged. Please proceed to Bay ${Math.floor(Math.random()*9)+1}. The demonstration begins shortly.`,
+    karangguni: `Aiyah, ${name} ah... you want to see my things, is it? Come, come — don't be shy. But I tell you first, ah: some of these things, better don't touch. They already got owners. Can or not?`,
+    carnevil: `OH, a new PLAYER! Welcome, welcome, welcome to the Midway, ${name}! I've been watching you approach for the last ten minutes — yes, through the camera, don't look so surprised. Your first game is already loaded. Shall we begin?`
+  };
+  return openers[houseKey];
+}
+
+function appendMessage(role, content) {
+  const messagesEl = document.getElementById('chat-messages');
+  const msgEl = document.createElement('div');
+  msgEl.className = `msg ${role}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = content;
+
+  const meta = document.createElement('div');
+  meta.className = 'msg-meta';
+  const now = new Date();
+  meta.textContent = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+  msgEl.appendChild(bubble);
+  msgEl.appendChild(meta);
+  messagesEl.appendChild(msgEl);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return msgEl;
+}
+
+function setTyping(visible) {
+  document.getElementById('typing-indicator').classList.toggle('visible', visible);
+  const el = document.getElementById('typing-indicator');
+  el.style.display = visible ? 'flex' : 'none';
+  if (visible) {
+    document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+  }
+}
+
+async function sendMessage() {
+  const textarea = document.getElementById('chat-input');
+  const userText = textarea.value.trim();
+  if (!userText) return;
+
+  textarea.value = '';
+  textarea.style.height = 'auto';
+  document.getElementById('btn-send').disabled = true;
+
+  appendMessage('user', userText);
+  state.conversationHistory.push({ role: 'user', content: userText });
+
+  setTyping(true);
+
+  const h = HOUSES[state.currentHouse];
+  const systemPrompt = h.systemPrompt(state.guestName, state.fearType);
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': state.apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-5',
+        max_tokens: 256,
+        system: systemPrompt,
+        messages: state.conversationHistory
+      })
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.error?.message || `API error ${response.status}`);
+    }
+
+    const data = await response.json();
+    const assistantText = data.content?.[0]?.text || '...';
+
+    setTyping(false);
+    appendMessage('assistant', assistantText);
+    state.conversationHistory.push({ role: 'assistant', content: assistantText });
+
+  } catch (err) {
+    setTyping(false);
+    appendMessage('assistant', `[Connection lost — ${err.message}]`);
+  }
+
+  document.getElementById('btn-send').disabled = false;
+  textarea.focus();
+}
+
+// Send button
+document.getElementById('btn-send').addEventListener('click', sendMessage);
+
+// Textarea enter key (shift+enter for newline)
+document.getElementById('chat-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+// Auto-resize textarea
+document.getElementById('chat-input').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
+</script>
+</body>
+</html>
